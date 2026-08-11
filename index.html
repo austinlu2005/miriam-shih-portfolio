@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miriam Shih — Media Buying &amp; Brand Strategy</title>
+<meta name="description" content="Miriam Shih — digital media buyer and brand strategist in New York. Cornell University, Applied Economics &amp; Management.">
+<meta name="theme-color" content="#f7f4ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f4ee;
+    --paper-2:#ece6dc;
+    --ink:#1b1917;
+    --muted:#6f675e;
+    --body-text:#4a443d;
+    --rust:#b0492b;
+    --hairline:rgba(27,25,23,.15);
+    --display:"Bodoni Moda",Didot,"Bodoni MT",Georgia,serif;
+    --body:"Inter",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    --gutter:clamp(1.25rem,5vw,4.5rem);
+    --maxw:1180px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--body);font-weight:300;font-size:1rem;line-height:1.7;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit}
+  h1,h2,h3{margin:0;font-weight:400}
+  p{margin:0 0 1rem}
+  ul{margin:0;padding:0;list-style:none}
+  img{display:block;max-width:100%}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter)}
+
+  /* uppercase micro-type: the "program" voice */
+  .micro{
+    font-size:.66rem;font-weight:400;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--muted);margin:0;
+  }
+  .micro-rust{color:var(--rust)}
+
+  :focus-visible{outline:1px solid var(--rust);outline-offset:4px}
+
+  .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:200}
+  .skip:focus{left:.5rem;top:.5rem}
+
+  /* ---------- house lights: cursor spotlight ---------- */
+  .spotlight{
+    position:fixed;inset:0;z-index:1;pointer-events:none;mix-blend-mode:multiply;
+    opacity:0;transition:opacity .5s ease;
+    background:radial-gradient(340px circle at var(--mx,50%) var(--my,35%),
+      rgba(176,73,43,.10), rgba(176,73,43,.04) 45%, transparent 70%);
+  }
+  .spotlight.is-live{opacity:1}
+  /* paper grain so the flat cream never looks digital */
+  .grain{
+    position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.075;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+    animation:grainshift 6s steps(6) infinite;
+  }
+  @keyframes grainshift{
+    0%{transform:translate(0,0)}     20%{transform:translate(-4%,3%)}
+    40%{transform:translate(3%,-4%)} 60%{transform:translate(-3%,-3%)}
+    80%{transform:translate(4%,4%)}  100%{transform:translate(0,0)}
+  }
+  .page{position:relative;z-index:3}
+
+  /* ---------- nav ---------- */
+  .nav{position:sticky;top:0;z-index:60;background:rgba(247,244,238,.85);backdrop-filter:blur(12px)}
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    height:4.25rem;max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter);
+  }
+  .wordmark{font-family:var(--display);font-size:1.05rem;letter-spacing:.14em;
+    text-transform:uppercase;text-decoration:none;white-space:nowrap}
+  .nav-links{display:flex;gap:clamp(1rem,3vw,2.25rem)}
+  .nav-links a{
+    font-size:.64rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);
+    text-decoration:none;transition:color .25s ease;
+  }
+  .nav-links a:hover{color:var(--ink)}
+  .scrollbar{position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--hairline)}
+  .scrollbar::after{content:"";position:absolute;left:0;top:0;height:1px;
+    width:var(--read,0%);background:var(--rust)}
+
+  /* ---------- hero: the stage ---------- */
+  .hero{position:relative;padding:clamp(4.5rem,15vh,9rem) 0 clamp(3rem,8vh,5rem);text-align:center}
+  .hero-name{
+    font-family:var(--display);font-weight:400;
+    font-size:clamp(3.2rem,15vw,10rem);line-height:.9;letter-spacing:.02em;
+    text-transform:uppercase;
+  }
+  .hero-name .thin{font-weight:400;font-style:italic;text-transform:none;letter-spacing:0}
+  .hero-sub{
+    display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+    gap:.4rem 1.1rem;margin-top:1.9rem;
+  }
+  .hero-sub .micro{display:inline-flex;align-items:center;gap:1.1rem}
+  .hero-sub .micro + .micro::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--rust)}
+  .hero-lede{
+    max-width:40ch;margin:2.4rem auto 0;font-size:clamp(1rem,2vw,1.15rem);
+    line-height:1.75;color:var(--body-text);
+  }
+  .curtain{
+    width:1px;height:clamp(3rem,7vh,5rem);margin:2.75rem auto 0;
+    background:linear-gradient(var(--rust),transparent);
+  }
+
+  /* ---------- marquee ---------- */
+  .marquee{
+    border-block:1px solid var(--hairline);overflow:hidden;padding:.95rem 0;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  }
+  .marquee-track{display:flex;width:max-content;animation:slide 42s linear infinite}
+  .marquee-track span{
+    font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);
+    padding-inline:1.6rem;white-space:nowrap;
+  }
+  .marquee-track span::after{content:"\2022";color:var(--rust);margin-left:1.6rem}
+  @keyframes slide{to{transform:translateX(-50%)}}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+
+  /* ---------- house count ---------- */
+  .house{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--hairline)}
+  .house div{padding:2.4rem 1.25rem 2.2rem;text-align:center;border-left:1px solid var(--hairline)}
+  .house div:first-child{border-left:0}
+  .house b{display:block;font-family:var(--display);font-weight:400;
+    font-size:clamp(1.8rem,4.6vw,2.9rem);line-height:1;color:var(--ink)}
+  .house span{display:block;margin-top:.8rem;font-size:.6rem;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--muted);line-height:1.7}
+
+  /* ---------- sections ---------- */
+  .section{padding:clamp(4rem,11vh,7rem) 0;border-bottom:1px solid var(--hairline)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+    padding-bottom:2.75rem;flex-wrap:wrap}
+  .section-head h2{font-family:var(--display);font-size:clamp(1.7rem,4vw,2.5rem);
+    text-transform:uppercase;letter-spacing:.06em}
+
+  /* ---------- run of show ---------- */
+  .look{border-top:1px solid var(--hairline);position:relative}
+  .look:last-of-type{border-bottom:1px solid var(--hairline)}
+  .look-head{
+    width:100%;display:grid;
+    grid-template-columns:5.5rem 1fr auto 2rem;align-items:center;gap:1.5rem;
+    background:none;border:0;padding:1.7rem 0;margin:0;font:inherit;color:inherit;
+    text-align:left;cursor:pointer;transition:padding-inline .35s ease;
+  }
+  .look-head:hover{padding-inline:.85rem}
+  .look-no{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--rust)}
+  .look-org{font-family:var(--display);font-size:clamp(1.25rem,3vw,1.85rem);
+    line-height:1.15;transition:color .25s ease}
+  .look-role{display:block;margin-top:.45rem;font-size:.68rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted)}
+  .look-when{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .look-mark{justify-self:end;width:1.5rem;height:1.5rem;position:relative}
+  .look-mark::before,.look-mark::after{
+    content:"";position:absolute;left:50%;top:50%;background:var(--muted);
+    transform:translate(-50%,-50%);transition:transform .35s ease,background .25s ease;
+  }
+  .look-mark::before{width:.85rem;height:1px}
+  .look-mark::after{width:1px;height:.85rem}
+  .look.open .look-mark::after{transform:translate(-50%,-50%) scaleY(0)}
+  .look.open .look-mark::before,.look.open .look-mark::after{background:var(--rust)}
+  .look-head:hover .look-org{color:var(--rust)}
+
+  /* the rust bar that "lights" the active look */
+  .look::before{
+    content:"";position:absolute;left:-.9rem;top:0;bottom:0;width:2px;background:var(--rust);
+    transform:scaleY(0);transform-origin:top;transition:transform .4s ease;
+  }
+  .look.open::before{transform:scaleY(1)}
+
+  .look-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.4,0,.2,1)}
+  .look.open .look-body{grid-template-rows:1fr}
+  .look-body > div{overflow:hidden}
+  .look-body ul{padding:0 0 2.1rem;display:grid;gap:1.05rem;max-width:60ch;margin-left:7rem}
+  .look-body li{position:relative;padding-left:1.4rem;font-size:.94rem;color:var(--body-text)}
+  .look-body li::before{content:"";position:absolute;left:0;top:.72em;width:.6rem;height:1px;background:var(--rust)}
+  .look-body b{font-weight:500;color:var(--ink)}
+
+  .interlude{padding:2.6rem 0 1.6rem}
+
+  /* ---------- credentials ---------- */
+  .cred{border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);padding:2rem 0;
+    display:grid;grid-template-columns:5.5rem 1fr;gap:1.5rem}
+  .cred h3{font-family:var(--display);font-size:clamp(1.15rem,2.6vw,1.6rem)}
+  .cred-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 1.5rem}
+  .cred .deg{margin:.7rem 0 .6rem;font-size:.9rem;color:var(--body-text)}
+  .cred .note{margin:0;font-size:.88rem;color:var(--muted)}
+  .gpa{font-family:var(--display);font-size:1rem;color:var(--rust);white-space:nowrap}
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.1rem}
+  .chip{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    border:1px solid var(--hairline);padding:.42rem .85rem;transition:border-color .25s ease,color .25s ease}
+  .chip:hover{border-color:var(--rust);color:var(--ink)}
+
+  /* ---------- backstage ---------- */
+  .backstage{display:grid;grid-template-columns:minmax(240px,.85fr) 1fr;gap:clamp(2rem,6vw,4.5rem);align-items:start}
+  .portrait{position:relative}
+  .portrait-frame{
+    position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--paper-2);
+    border:1px solid var(--hairline);
+  }
+  .portrait-frame img{
+    width:100%;height:100%;object-fit:cover;
+    filter:grayscale(1) contrast(1.05);
+    transition:filter .6s ease,transform .8s cubic-bezier(.2,.8,.2,1);
+  }
+  .portrait:hover .portrait-frame img{filter:none;transform:scale(1.035)}
+  /* warm stage-light wash over the portrait */
+  .portrait-frame::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(160deg,rgba(176,73,43,.3),transparent 55%);
+    mix-blend-mode:multiply;transition:opacity .6s ease;
+  }
+  .portrait:hover .portrait-frame::after{opacity:.2}
+  /* placeholder shown until assets/miriam.jpg exists */
+  .portrait-frame.missing{
+    display:grid;place-items:center;text-align:center;padding:1.5rem;
+    background:repeating-linear-gradient(45deg,var(--paper-2),var(--paper-2) 11px,rgba(27,25,23,.05) 11px,rgba(27,25,23,.05) 22px);
+  }
+  .portrait-frame.missing img{display:none}
+  .portrait-frame.missing::after{display:none}
+  .ph{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);line-height:2}
+  .ph code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:var(--rust)}
+  .portrait-cap{display:flex;justify-content:space-between;gap:1rem;margin-top:.85rem}
+
+  .bio p{max-width:56ch;font-size:1.02rem;color:var(--body-text)}
+  .bio p em{font-style:italic;color:var(--ink)}
+  .credits{margin-top:2.75rem;display:grid;gap:1.6rem}
+  .credit-row{display:grid;grid-template-columns:10rem 1fr;gap:1.25rem;align-items:start;
+    padding-top:1.1rem;border-top:1px solid var(--hairline)}
+  .credit-row p:last-child{margin:0;color:var(--body-text)}
+
+  /* ---------- curtain call ---------- */
+  .call{padding:clamp(5rem,13vh,8rem) 0;text-align:center}
+  .call h2{font-family:var(--display);font-size:clamp(2.1rem,7vw,4.4rem);line-height:1.05;
+    text-transform:uppercase;letter-spacing:.03em;margin-top:1.6rem}
+  .call h2 em{font-style:italic;text-transform:none;letter-spacing:0;color:var(--rust)}
+  .call p{max-width:42ch;margin:1.8rem auto 0;color:var(--body-text)}
+  .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:2.75rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.65rem;text-decoration:none;
+    font-size:.63rem;letter-spacing:.26em;text-transform:uppercase;
+    padding:1.05rem 1.9rem;border:1px solid var(--hairline);
+    position:relative;overflow:hidden;transition:color .3s ease,border-color .3s ease;
+  }
+  .btn span{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.65rem}
+  .btn::before{content:"";position:absolute;inset:0;background:var(--rust);
+    transform:translateY(101%);transition:transform .4s cubic-bezier(.4,0,.2,1)}
+  .btn:hover{border-color:var(--rust);color:#fff}
+  .btn:hover::before{transform:translateY(0)}
+  .btn-solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .btn svg{width:.85rem;height:.85rem;flex:none}
+
+  footer{padding:2rem 0;display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between;
+    border-top:1px solid var(--hairline)}
+
+  /* ---------- reveal ---------- */
+  [data-reveal]{opacity:0;transform:translateY(20px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  [data-reveal].in-view{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .house{grid-template-columns:repeat(2,1fr)}
+    .house div:nth-child(odd){border-left:0}
+    .house div:nth-child(n+3){border-top:1px solid var(--hairline)}
+    .backstage{grid-template-columns:1fr}
+    .portrait{max-width:340px}
+  }
+  @media (max-width:700px){
+    .nav-links a:not(.nav-cta){display:none}
+    .look-head{grid-template-columns:1fr 1.5rem;gap:.55rem 1rem;padding:1.4rem 0}
+    .look-no{grid-column:1}
+    .look-mark{grid-row:1;grid-column:2;align-self:start}
+    .look-when{grid-column:1}
+    .look-body ul{margin-left:0}
+    .cred{grid-template-columns:1fr;gap:.6rem}
+    .credit-row{grid-template-columns:1fr;gap:.35rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .grain,.marquee-track{animation:none}
+    .spotlight{display:none}
+    *,*::before,*::after{transition-duration:.01ms!important}
+    [data-reveal]{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="spotlight" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="page">
+<header class="nav">
+  <nav class="nav-inner" aria-label="Primary">
+    <a class="wordmark" href="#top">Miriam Shih</a>
+    <div class="nav-links">
+      <a href="#show">Run of Show</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#backstage">Backstage</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </div>
+  </nav>
+  <div class="scrollbar" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <section class="hero wrap" id="top">
+    <p class="micro micro-rust" data-reveal>New York, NY &mdash; Digital Media Buyer</p>
+    <h1 class="hero-name" data-reveal>Miriam<br><span class="thin">Shih</span></h1>
+    <div class="hero-sub" data-reveal>
+      <p class="micro">Paid Media</p>
+      <p class="micro">Performance</p>
+      <p class="micro">Brand Strategy</p>
+    </div>
+    <p class="hero-lede" data-reveal>
+      I buy the media, read the numbers, and tell the client what they mean &mdash;
+      six platforms, one story.
+    </p>
+    <div class="curtain" data-reveal></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Meta Ads Manager</span><span>Google Ads</span><span>TikTok Ads Manager</span>
+      <span>GA4</span><span>The Trade Desk</span><span>Semrush</span><span>Funnel</span>
+      <span>Shopify</span><span>Salesforce</span><span>Excel &amp; VBA</span><span>Python</span>
+      <span>Meta Ads Manager</span><span>Google Ads</span><span>TikTok Ads Manager</span>
+      <span>GA4</span><span>The Trade Desk</span><span>Semrush</span><span>Funnel</span>
+      <span>Shopify</span><span>Salesforce</span><span>Excel &amp; VBA</span><span>Python</span>
+    </div>
+  </div>
+
+  <section aria-label="By the numbers">
+    <div class="house wrap" data-reveal>
+      <div><b>18.4%</b><span>MoM organic<br>visibility lift</span></div>
+      <div><b>128%</b><span>Traffic lift<br>month one</span></div>
+      <div><b>2,000+</b><span>Attendees<br>scaled to</span></div>
+      <div><b>$31K</b><span>Raised for<br>club operations</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="show">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2>Run of Show</h2>
+        <p class="micro">Select any look to view the notes</p>
+      </div>
+
+      <!-- LOOK 01 -->
+      <article class="look open" data-reveal>
+        <h3>
+          <button class="look-head" aria-expanded="true" aria-controls="l1">
+            <span class="look-no">Look 01</span>
+            <span>
+              <span class="look-org">WITHIN</span>
+              <span class="look-role">Digital Media Buyer Trainee &middot; New York, NY</span>
+            </span>
+            <span class="look-when">Jun 2026&ndash;Present</span>
+            <span class="look-mark" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="look-body" id="l1" role="region">
+          <div>
+            <ul>
+              <li>Manage paid media spend for <b>The North Face</b> across Meta, Google, TikTok,
+                Snapchat, Pinterest, and Reddit &mdash; launching campaigns, monitoring budget
+                pacing, executing geographic tests, and optimizing creative to maximize
+                incremental revenue.</li>
+              <li>Produce weekly client reports by pulling cross-platform campaign data, building
+                Excel PivotTables to analyze performance trends, and synthesizing insights from
+                Funnel and GA4 into client-facing decks with data-driven recommendations.</li>
+              <li>Executed YouTube and Meta Brand Lift studies for The North Face's Back-to-Campus
+                campaign, validating a new target audience that achieved a <b>3% brand lift at 85%
+                statistical confidence</b> and informed future media investment decisions.</li>
+              <li>Developed SEO recommendations for <b>COOLA</b> using Semrush, Google Search
+                Console, and Shopify, contributing to an <b>18.4% MoM increase</b> in organic
+                keyword visibility and multiple top-three rankings for high-intent commercial
+                keywords.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- LOOK 02 -->
+      <article class="look" data-reveal>
+        <h3>
+          <button class="look-head" aria-expanded="false" aria-controls="l2">
+            <span class="look-no">Look 02</span>
+            <span>
+              <span class="look-org">Publicis Sapient</span>
+              <span class="look-role">Marketing Intern &middot; Chicago, IL</span>
+            </span>
+            <span class="look-when">Jun&ndash;Aug 2025</span>
+            <span class="look-mark" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="look-body" id="l2" role="region">
+          <div>
+            <ul>
+              <li>Led an independent go-to-market strategy project for <b>Slingshot</b>, Publicis
+                Sapient's agentic code-generation platform, developing a B2B enterprise GTM
+                strategy to strengthen customer targeting and account-based marketing.</li>
+              <li>Conducted stakeholder interviews and market research to align customer pain
+                points to Slingshot's value proposition.</li>
+              <li>Developed buyer personas and evaluated <b>20+ priority enterprise accounts</b>
+                using the AI Maturity Assessment and Alignment (AIMAA) framework to assess AI
+                maturity and inform account-specific digital transformation recommendations.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- LOOK 03 -->
+      <article class="look" data-reveal>
+        <h3>
+          <button class="look-head" aria-expanded="false" aria-controls="l3">
+            <span class="look-no">Look 03</span>
+            <span>
+              <span class="look-org">Taipei Digital Group</span>
+              <span class="look-role">Product Marketing Intern &middot; Taipei, Taiwan</span>
+            </span>
+            <span class="look-when">May&ndash;Aug 2024</span>
+            <span class="look-mark" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="look-body" id="l3" role="region">
+          <div>
+            <ul>
+              <li>Conducted in-person interviews nationwide for a restaurant reservation platform
+                serving <b>100+ small and mid-sized restaurants</b>, translating insights with
+                engineers into UI and system updates that increased onboarding completion by
+                <b>20&ndash;25% in three months</b>.</li>
+              <li>Designed a digital marketing strategy to differentiate TDG in a competitive
+                market, leveraging Facebook Ads and Google Search with audience segmentation,
+                keyword targeting, and A/B testing to drive a <b>128% increase in website
+                traffic</b> in the first month.</li>
+              <li>Planned and executed a 3-day executive industry conference for <b>60+ C-suite
+                leaders</b>, securing two new business clients.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <div class="interlude" data-reveal>
+        <p class="micro micro-rust">Interlude &mdash; Leadership</p>
+      </div>
+
+      <!-- LOOK 04 -->
+      <article class="look" data-reveal>
+        <h3>
+          <button class="look-head" aria-expanded="false" aria-controls="l4">
+            <span class="look-no">Look 04</span>
+            <span>
+              <span class="look-org">Cornell SC Johnson College of Business</span>
+              <span class="look-role">Teaching Assistant, Business Ethics &middot; Ithaca, NY</span>
+            </span>
+            <span class="look-when">Jan&ndash;May 2026</span>
+            <span class="look-mark" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="look-body" id="l4" role="region">
+          <div>
+            <ul>
+              <li>Co-developed midterm and final examinations with the course professor for a core
+                undergraduate business course.</li>
+              <li>Facilitated weekly office hours for <b>150+ students</b>, reinforcing course
+                concepts and supporting academic performance.</li>
+              <li>Evaluated assignments and exams, proctored assessments, and managed grade records
+                within university systems.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- LOOK 05 -->
+      <article class="look" data-reveal>
+        <h3>
+          <button class="look-head" aria-expanded="false" aria-controls="l5">
+            <span class="look-no">Look 05</span>
+            <span>
+              <span class="look-org">Cornell Fashion Collective</span>
+              <span class="look-role">Business Operations Team &middot; Ithaca, NY</span>
+            </span>
+            <span class="look-when">Sep 2024&ndash;May 2026</span>
+            <span class="look-mark" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="look-body" id="l5" role="region">
+          <div>
+            <ul>
+              <li>Hosted and scaled campus runway shows, collaborating across design, model
+                coordination, and business operations to manage backstage operations, show-day
+                execution, and VIP guest experience &mdash; partnering with <b>50+ designers</b>
+                and <b>200+ models</b>.</li>
+              <li>Scaled event attendance to <b>2,000+ nationwide</b>, delivering the second-largest
+                campus event at Cornell last year.</li>
+              <li>Directed fundraising across social media, crowdfunding, and alumni networks,
+                raising over <b>$31K</b> to fund 2026 club operations.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- LOOK 06 -->
+      <article class="look" data-reveal>
+        <h3>
+          <button class="look-head" aria-expanded="false" aria-controls="l6">
+            <span class="look-no">Look 06</span>
+            <span>
+              <span class="look-org">American Marketing Association</span>
+              <span class="look-role">President &middot; Cleveland, OH</span>
+            </span>
+            <span class="look-when">Aug 2023&ndash;May 2024</span>
+            <span class="look-mark" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="look-body" id="l6" role="region">
+          <div>
+            <ul>
+              <li><b>Doubled membership within one semester</b> by leading targeted recruitment and
+                expanding career-focused marketing events.</li>
+              <li>Led e-board meetings to set strategic direction, manage finances, and build
+                partnerships across campus and beyond.</li>
+              <li>Coordinated local marketing agency visits and guest speaker events to expand
+                industry exposure and member development.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- LOOK 07 -->
+      <article class="look" data-reveal>
+        <h3>
+          <button class="look-head" aria-expanded="false" aria-controls="l7">
+            <span class="look-no">Look 07</span>
+            <span>
+              <span class="look-org">Alpha Kappa Psi</span>
+              <span class="look-role">VP of Marketing &middot; Cleveland, OH</span>
+            </span>
+            <span class="look-when">Jan 2023&ndash;May 2024</span>
+            <span class="look-mark" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="look-body" id="l7" role="region">
+          <div>
+            <ul>
+              <li>Created and edited event vlogs showcasing the chapter's achievements, driving
+                <b>20K+ views</b> and increasing chapter visibility.</li>
+              <li>Launched a new chapter website and managed weekly social media content to
+                communicate updates and promote the chapter.</li>
+              <li>Planned recruitment events with the VP of Membership, designing engaging
+                programming to attract new members.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="credentials">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2>Credentials</h2>
+        <p class="micro">Ithaca, NY</p>
+      </div>
+
+      <article class="cred" data-reveal>
+        <p class="micro micro-rust">01</p>
+        <div>
+          <div class="cred-top">
+            <h3>Cornell University</h3>
+            <span class="gpa">GPA 3.78</span>
+          </div>
+          <p class="deg">B.S. Applied Economics &amp; Management &middot; Marketing Concentration
+            &mdash; graduated May 2026</p>
+          <div class="chips">
+            <span class="chip">Marketing Strategy</span>
+            <span class="chip">CRM</span>
+            <span class="chip">Consumer Behavior</span>
+            <span class="chip">Market Research</span>
+            <span class="chip">Retail Strategy</span>
+            <span class="chip">Operations &amp; Supply Chain</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="backstage">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2>Backstage</h2>
+        <p class="micro">Off the record</p>
+      </div>
+
+      <div class="backstage">
+        <figure class="portrait" style="margin:0" data-reveal>
+          <div class="portrait-frame" id="portraitFrame">
+            <img id="portrait" src="assets/miriam.jpg" alt="Portrait of Miriam Shih">
+            <p class="ph" aria-hidden="true">
+              Portrait<br><code>assets/miriam.jpg</code><br>4 : 5
+            </p>
+          </div>
+          <figcaption class="portrait-cap">
+            <span class="micro">Miriam Shih</span>
+            <span class="micro micro-rust">New York, NY</span>
+          </figcaption>
+        </figure>
+
+        <div class="bio">
+          <p data-reveal>Marketing, for me, starts with listening. Whether that meant sitting across
+            from restaurant owners in Taiwan or interviewing enterprise stakeholders in Chicago,
+            <em>the insight always came before the campaign</em> &mdash; and the numbers followed.</p>
+          <p data-reveal>Now I spend my days in ad platforms and pivot tables, which turns out to be
+            the same job: find the signal, then make the case for it. I like the work that needs
+            both halves.</p>
+
+          <div class="credits">
+            <div class="credit-row" data-reveal>
+              <p class="micro">Platforms</p>
+              <p>Meta Ads Manager &middot; Google Ads &middot; TikTok Ads Manager &middot; GA4
+                &middot; The Trade Desk &middot; Semrush &middot; Funnel &middot; Shopify</p>
+            </div>
+            <div class="credit-row" data-reveal>
+              <p class="micro">Toolkit</p>
+              <p>Salesforce &middot; Python &middot; Excel (PivotTables, VBA) &middot; PowerPoint
+                &middot; Canva &middot; Adobe Illustrator &middot; CapCut</p>
+            </div>
+            <div class="credit-row" data-reveal>
+              <p class="micro">Languages</p>
+              <p>English &mdash; fluent &nbsp;&middot;&nbsp; Mandarin &mdash; fluent
+                &nbsp;&middot;&nbsp; Spanish &mdash; basic</p>
+            </div>
+            <div class="credit-row" data-reveal>
+              <p class="micro">Off Duty</p>
+              <p>Taiwanese American Student Association &middot; Undergraduate Student
+                Representative &middot; Ronald McDonald House Charities volunteer &middot;
+                Vlogging &amp; digital content &middot; Museum hopping</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="call wrap" id="contact">
+    <p class="micro micro-rust" data-reveal>Curtain Call</p>
+    <h2 data-reveal>Let's make<br><em>something worth</em><br>watching</h2>
+    <p data-reveal>Always up for talking media, measurement, and brand &mdash;
+      or trading museum recommendations.</p>
+    <div class="actions" data-reveal>
+      <a class="btn btn-solid" href="mailto:ms3836@cornell.edu">
+        <span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <rect x="1" y="3" width="14" height="10"/><path d="M1.5 4l6.5 5 6.5-5"/>
+          </svg>
+          ms3836@cornell.edu
+        </span>
+      </a>
+      <a class="btn" href="https://www.linkedin.com/in/miriam-shih-730076250/" target="_blank" rel="noopener noreferrer">
+        <span>LinkedIn</span>
+      </a>
+      <a class="btn" href="assets/Miriam_Shih_Resume_2026.pdf" download>
+        <span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <path d="M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5M2 13.5h12"/>
+          </svg>
+          R&eacute;sum&eacute;
+        </span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p class="micro">Miriam Shih</p>
+  <p class="micro">Cornell University &mdash; Class of 2026</p>
+</footer>
+</div>
+
+<script>
+(function () {
+  // Cursor spotlight (pointer devices only)
+  if (window.matchMedia('(pointer:fine)').matches) {
+    var spot = document.querySelector('.spotlight'), mx = 0, my = 0, queued = false;
+    window.addEventListener('pointermove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(function () {
+          spot.style.setProperty('--mx', mx + 'px');
+          spot.style.setProperty('--my', my + 'px');
+          spot.classList.add('is-live');
+          queued = false;
+        });
+      }
+    }, { passive: true });
+  } else {
+    document.querySelector('.spotlight').style.display = 'none';
+  }
+
+  // Portrait placeholder until the real file is dropped in
+  var portrait = document.getElementById('portrait');
+  var frame = document.getElementById('portraitFrame');
+  portrait.addEventListener('error', function () { frame.classList.add('missing'); });
+  if (portrait.complete && portrait.naturalWidth === 0) frame.classList.add('missing');
+
+  // Scroll reveal
+  var revealables = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
+    revealables.forEach(function (el) { io.observe(el); });
+  } else {
+    revealables.forEach(function (el) { el.classList.add('in-view'); });
+  }
+
+  // Run-of-show toggles
+  document.querySelectorAll('.look-head').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var look = btn.closest('.look');
+      var open = look.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  // Reading progress under the nav
+  var bar = document.querySelector('.scrollbar'), ticking = false;
+  function progress() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.setProperty('--read', (max > 0 ? window.scrollY / max * 100 : 0) + '%');
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(progress); }
+  }, { passive: true });
+  window.addEventListener('resize', progress);
+  progress();
+})();
+</script>
+</body>
+</html>
